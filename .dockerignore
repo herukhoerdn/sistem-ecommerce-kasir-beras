@@ -1,0 +1,11 @@
+.env
+.env.*
+.git
+.gitignore
+*.exe
+*.test
+*.out
+.vscode
+.idea
+backup/
+uploads/

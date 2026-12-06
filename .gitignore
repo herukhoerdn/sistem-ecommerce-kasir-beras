@@ -22,3 +22,10 @@ dist/
 # OS
 .DS_Store
 Thumbs.db
+
+# Database backup
+backup/
+
+# Uploaded files
+uploads/*
+!uploads/.gitkeep
