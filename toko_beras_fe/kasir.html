@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasir POS - Toko Beras</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Scoped POS Kasir Styling - Layout Lapang, Font Besar & Nyaman Diklik */
+    .pos-header-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .cashier-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .header-actions .btn {
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .header-brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      gap: 12px;
+    }
+
+    /* Container POS Full Width / Lapang */
+    .pos-container {
+      max-width: 1680px;
+      width: 98%;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 960px) {
+      .pos-container {
+        grid-template-columns: 1fr 450px;
+        align-items: start;
+        padding: 24px 28px;
+        gap: 28px;
+      }
+    }
+    @media (min-width: 1400px) {
+      .pos-container {
+        grid-template-columns: 1fr 480px;
+        gap: 32px;
+      }
+    }
+
+    /* Panel Kiri: Katalog & Pencarian */
+    .pos-catalog-panel {
+      background: var(--color-white);
+      border-radius: 16px;
+      border: 1px solid #ebd8c8;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+      padding: 24px 28px;
+    }
+    .pos-search-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .pos-search-input {
+      flex: 1;
+      padding: 13px 18px;
+      border: 2px solid var(--color-border);
+      border-radius: 10px;
+      font-size: 1.08rem;
+      font-weight: 500;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .pos-search-input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 4px rgba(74, 124, 89, 0.2);
+    }
+    #pos-search-refresh-btn {
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    /* Tab Filter Kategori */
+    .pos-category-filters {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      scrollbar-width: thin;
+    }
+    .pos-cat-btn {
+      padding: 9px 20px;
+      border: 1.5px solid var(--color-border);
+      background: var(--color-cream);
+      border-radius: 24px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      color: var(--color-text);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+    .pos-cat-btn:hover {
+      background: var(--color-cream-dark);
+      transform: translateY(-1px);
+    }
+    .pos-cat-btn.active {
+      background: var(--color-primary);
+      color: #fff;
+      border-color: var(--color-primary);
+      box-shadow: 0 4px 10px rgba(74, 124, 89, 0.25);
+    }
+
+    /* Meta Info Katalog */
+    .pos-catalog-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--color-text-light);
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--color-border);
+    }
+
+    /* Grid Kartu Produk */
+    .pos-product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 18px;
+    }
+    @media (min-width: 1400px) {
+      .pos-product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+        gap: 20px;
+      }
+    }
+
+    /* Kartu Produk Kasir */
+    .pos-prod-card {
+      background: #fff;
+      border: 1.5px solid var(--color-border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .pos-prod-card:hover:not(.out-of-stock) {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(74, 124, 89, 0.15);
+      border-color: var(--color-primary);
+    }
+    .pos-prod-card.out-of-stock {
+      opacity: 0.6;
+      cursor: not-allowed;
+      background: #fbfbfb;
+    }
+    .pos-prod-card-thumb {
+      width: 100%;
+      height: 135px;
+      object-fit: contain;
+      background: linear-gradient(135deg, #fdfbf7 0%, #f4eee1 100%);
+      padding: 10px;
+      border-bottom: 1px solid #ebd8c8;
+    }
+    .pos-prod-card-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .pos-prod-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.35;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .pos-prod-price {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: #1e5a32;
+      margin-bottom: 8px;
+    }
+    .pos-prod-stock {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pos-badge-stock {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .pos-badge-empty {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    /* Panel Kanan: Keranjang & Kasir */
+    .pos-cart-panel {
+      background: var(--color-white);
+      border-radius: 16px;
+      border: 1px solid #ebd8c8;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+      padding: 24px;
+      position: sticky;
+      top: calc(var(--header-height) + 16px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .pos-cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--color-cream-dark);
+    }
+    .pos-cart-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--color-primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #pos-cart-count-badge {
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 16px;
+    }
+    .pos-btn-clear {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: var(--color-error);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .pos-btn-clear:hover {
+      background: #fee2e2;
+    }
+
+    /* Info Pelanggan Kasir */
+    .pos-customer-box {
+      background: #fbf9f5;
+      border: 1px solid #ebd8c8;
+      padding: 14px 16px;
+      border-radius: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .pos-customer-box label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #374151;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .pos-customer-input {
+      font-size: 0.98rem;
+      padding: 9px 12px;
+      border: 1.5px solid var(--color-border);
+      border-radius: 6px;
+      width: 100%;
+      background: #fff;
+      font-family: inherit;
+    }
+    .pos-customer-input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+    }
+
+    /* Wrapper List Item Keranjang */
+    .pos-cart-items-wrapper {
+      max-height: 280px;
+      overflow-y: auto;
+      border: 1.5px solid var(--color-border);
+      border-radius: 10px;
+      background: #fdfdfd;
+      padding: 8px;
+    }
+    .pos-cart-empty {
+      text-align: center;
+      padding: 32px 14px;
+      color: var(--color-text-light);
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    /* Baris Item Kasir */
+    .pos-cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--color-cream-dark);
+      background: #fff;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      border: 1px solid #f0ece3;
+    }
+    .pos-cart-item:last-child {
+      margin-bottom: 0;
+    }
+    .pos-item-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .pos-item-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #111827;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+    .pos-item-price-unit {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #4b5563;
+    }
+    .pos-item-stepper {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .pos-step-btn {
+      width: 34px;
+      height: 34px;
+      background: #f3f4f6;
+      border: 1.5px solid var(--color-border);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 1.25rem;
+      color: #111827;
+      transition: background 0.15s, color 0.15s;
+    }
+    .pos-step-btn:hover {
+      background: #e5e7eb;
+      color: var(--color-primary);
+    }
+    .pos-step-input {
+      width: 52px;
+      height: 34px;
+      text-align: center;
+      border: 1.5px solid var(--color-border);
+      border-radius: 6px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #111827;
+    }
+    .pos-item-subtotal {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--color-primary-dark);
+      min-width: 80px;
+      text-align: right;
+    }
+    .pos-item-remove-btn {
+      background: none;
+      border: none;
+      color: #9ca3af;
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      line-height: 1;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+    }
+    .pos-item-remove-btn:hover {
+      color: var(--color-error);
+      background: #fee2e2;
+    }
+
+    /* Blok Ringkasan Kasir */
+    .pos-summary-block {
+      background: #fbf9f5;
+      border: 1.5px solid #ebd8c8;
+      padding: 16px 20px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pos-summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #374151;
+    }
+    .pos-summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--color-primary-dark);
+      padding-top: 10px;
+      border-top: 1.5px dashed var(--color-border);
+      margin-top: 4px;
+    }
+
+    /* Blok Pembayaran & Quick Cash */
+    .pos-payment-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pos-payment-block .form-label {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: #1f2937;
+      margin-bottom: 2px;
+    }
+    #pos-cash-input {
+      font-size: 1.3rem;
+      font-weight: 800;
+      padding: 12px 16px;
+      border: 2px solid #9ca3af;
+      border-radius: 8px;
+      color: #111827;
+      font-family: inherit;
+    }
+    #pos-cash-input:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 4px rgba(74, 124, 89, 0.2);
+    }
+
+    /* Tombol Cepat Pecahan Uang */
+    .pos-quick-cash {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pos-quick-btn {
+      flex: 1;
+      min-width: 68px;
+      padding: 10px 6px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      color: #1e293b;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .pos-quick-btn:hover {
+      background: var(--color-primary);
+      color: #fff;
+      border-color: var(--color-primary);
+      transform: translateY(-1px);
+    }
+
+    /* Box Kembalian */
+    .pos-change-box {
+      padding: 14px 18px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .pos-change-box.success {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 2px solid #10b981;
+    }
+    .pos-change-box.danger {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 2px solid #ef4444;
+    }
+
+    /* Tombol Eksekusi Transaksi */
+    .btn-pos-submit {
+      padding: 16px 20px;
+      font-size: 1.18rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 10px;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 14px rgba(46, 125, 50, 0.3);
+      cursor: pointer;
+    }
+
+    /* Thermal Receipt Styling */
+    .receipt-container {
+      background: #fff;
+      padding: 16px;
+      font-family: 'Courier New', Courier, monospace;
+      color: #111;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+    .receipt-header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .receipt-store-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+    .receipt-divider {
+      border-top: 1px dashed #888;
+      margin: 8px 0;
+    }
+    .receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0;
+    }
+    .receipt-table td {
+      padding: 3px 0;
+    }
+    .receipt-footer {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.75rem;
+      color: #555;
+    }
+
+    /* Print Rules */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #receipt-modal-overlay,
+      #receipt-modal-overlay * {
+        visibility: visible;
+      }
+      #receipt-modal-overlay {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: transparent;
+        padding: 0;
+        display: block !important;
+        opacity: 1 !important;
+      }
+      .modal {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+      }
+      .modal-header,
+      .modal-actions,
+      .header,
+      .pos-container {
+        display: none !important;
+      }
+      .receipt-container {
+        border: none !important;
+        width: 100% !important;
+        max-width: 80mm !important; /* Standar printer thermal */
+        padding: 0 !important;
+        font-size: 11pt !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header POS Kasir -->
+  <header class="header">
+    <div class="header-brand">
+      <span class="brand-icon">🌾</span>
+      <span>Kasir Toko Beras</span>
+      <span class="cashier-badge" id="cashier-name-badge">Memuat...</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-secondary" id="cashier-logout-btn" type="button" title="Keluar Kasir">Keluar</button>
+    </div>
+  </header>
+
+  <!-- Main POS Workspace -->
+  <main class="pos-container" id="pos-app">
+    <!-- SISI KIRI: Katalog & Pencarian Produk -->
+    <section class="pos-catalog-panel" aria-label="Katalog Produk Kasir">
+      <div class="pos-search-bar">
+        <input 
+          type="search" 
+          id="pos-search-input" 
+          class="pos-search-input" 
+          placeholder="🔍 Cari nama beras atau jenis..." 
+          autocomplete="off"
+        >
+        <button class="btn btn-secondary" id="pos-search-refresh-btn" type="button" title="Muat Ulang Produk">
+           Segarkan
+        </button>
+      </div>
+
+      <!-- Kategori Filter Tabs -->
+      <div class="pos-category-filters" id="pos-category-filters">
+        <button class="pos-cat-btn active" data-category="">Semua Kategori</button>
+      </div>
+
+      <!-- Meta info -->
+      <div class="pos-catalog-meta">
+        <span id="pos-catalog-count">Memuat produk...</span>
+        <span style="font-size: 0.95rem; font-weight: 600; color: var(--color-primary);"> Klik kartu produk untuk menambah</span>
+      </div>
+
+      <!-- Grid Produk -->
+      <div class="pos-product-grid" id="pos-product-grid">
+        <!-- Dimuat via kasir.js -->
+      </div>
+    </section>
+
+    <!-- SISI KANAN: Keranjang & Pembayaran Kasir -->
+    <section class="pos-cart-panel" aria-label="Panel Pembayaran Kasir">
+      <div class="pos-cart-header">
+        <div class="pos-cart-title">
+          <span> Pesanan Kasir</span>
+          <span class="badge badge-info" id="pos-cart-count-badge">0 item</span>
+        </div>
+        <button class="pos-btn-clear" id="pos-btn-clear-cart" type="button" title="Kosongkan Keranjang">
+          🗑️ Kosongkan
+        </button>
+      </div>
+
+      <!-- Info Pelanggan Kasir (Opsional) -->
+      <div class="pos-customer-box">
+        <div>
+          <label class="form-label" for="pos-cust-name">Nama Pelanggan</label>
+          <input type="text" id="pos-cust-name" class="pos-customer-input" placeholder="Pelanggan Umum">
+        </div>
+        <div>
+          <label class="form-label" for="pos-cust-phone">No. HP (Opsional)</label>
+          <input type="tel" id="pos-cust-phone" class="pos-customer-input" placeholder="Contoh: 0812...">
+        </div>
+      </div>
+
+      <!-- Daftar Item Kasir -->
+      <div class="pos-cart-items-wrapper" id="pos-cart-items">
+        <div class="pos-cart-empty">
+          <p style="font-size: 1.5rem; margin-bottom: 6px;">🛒</p>
+          <p>Keranjang kasir masih kosong.</p>
+          <p style="font-size: 0.75rem; margin-top: 4px;">Pilih produk di sebelah kiri untuk memulai transaksi.</p>
+        </div>
+      </div>
+
+      <!-- Ringkasan Perhitungan Total -->
+      <div class="pos-summary-block">
+        <div class="pos-summary-row">
+          <span>Total Kuantitas</span>
+          <span id="pos-summary-qty" style="font-weight: 600;">0 kg</span>
+        </div>
+        <div class="pos-summary-total">
+          <span>TOTAL</span>
+          <span id="pos-summary-total-price">Rp 0</span>
+        </div>
+      </div>
+
+      <!-- Input Pembayaran Tunai & Kembalian -->
+      <div class="pos-payment-block">
+        <label class="form-label" for="pos-cash-input">
+          Uang Diterima (Rp)
+        </label>
+        <input 
+          type="number" 
+          id="pos-cash-input" 
+          class="form-input" 
+          placeholder="Masukkan jumlah uang tunai"
+          min="0"
+          step="1000"
+        >
+
+        <!-- Tombol Cepat Pecahan Uang -->
+        <div class="pos-quick-cash" id="pos-quick-cash-container">
+          <button type="button" class="pos-quick-btn" data-action="exact">Uang Pas</button>
+          <button type="button" class="pos-quick-btn" data-amount="20000">20rb</button>
+          <button type="button" class="pos-quick-btn" data-amount="50000">50rb</button>
+          <button type="button" class="pos-quick-btn" data-amount="100000">100rb</button>
+          <button type="button" class="pos-quick-btn" data-amount="200000">200rb</button>
+          <button type="button" class="pos-quick-btn" data-amount="500000">500rb</button>
+        </div>
+
+        <!-- Box Tampilan Kembalian -->
+        <div class="pos-change-box" id="pos-change-box">
+          <span>Kembalian</span>
+          <span id="pos-change-amount">Rp 0</span>
+        </div>
+      </div>
+
+      <!-- Tombol Eksekusi Transaksi -->
+      <button type="button" class="btn btn-primary btn-block btn-pos-submit" id="pos-submit-btn" disabled>
+        <span id="pos-submit-text">Proses Transaksi Tunai</span>
+      </button>
+    </section>
+  </main>
+
+  <!-- Modal Login Kasir / Admin (JWT) -->
+  <div class="modal-overlay" id="cashier-auth-modal">
+    <div class="modal" style="max-width: 400px;">
+      <div class="modal-header">
+        <h2 class="modal-title">🌾 Login Kasir</h2>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--color-text-light); margin-bottom: 16px;">
+        Halaman kasir (POS) memerlukan autentikasi kasir atau admin Toko Beras.
+      </p>
+      <form id="cashier-login-form">
+        <div class="form-group">
+          <label class="form-label" for="cashier-email-input">Email Akun</label>
+          <input 
+            type="email" 
+            id="cashier-email-input" 
+            class="form-input" 
+            placeholder="Masukan Email" 
+            autocomplete="email" 
+            required
+          >
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cashier-password-input">Password</label>
+          <input 
+            type="password" 
+            id="cashier-password-input" 
+            class="form-input" 
+            placeholder="Masukkan password akun" 
+            autocomplete="current-password" 
+            required
+          >
+          <p class="form-error" id="cashier-auth-error"></p>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="cashier-login-btn">
+          Masuk ke Kasir
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Struk Pembayaran Sukses & Cetak -->
+  <div class="modal-overlay" id="receipt-modal-overlay">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-header">
+        <h2 class="modal-title"> Transaksi Berhasil</h2>
+        <button class="modal-close" id="receipt-modal-close" type="button" aria-label="Tutup">&times;</button>
+      </div>
+
+      <!-- Area Tampilan Struk Thermal -->
+      <div class="receipt-container" id="printable-receipt">
+        <div class="receipt-header">
+          <div class="receipt-store-title">🌾 TOKO BERAS SEJAHTERA</div>
+          <div style="font-size: 0.75rem;">Jl. Raya Beras No. 88, Jawa Barat</div>
+          <div style="font-size: 0.75rem;">Telp / WA: 0812-3456-7890</div>
+          <div class="receipt-divider"></div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.75rem;">
+            <span>No: <strong id="rec-order-id">#0000</strong></span>
+            <span id="rec-date">16/11/2026 10:00</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.75rem;">
+            <span>Kasir: <span id="rec-cashier">Kasir</span></span>
+            <span>Plg: <span id="rec-customer">Umum</span></span>
+          </div>
+        </div>
+
+        <div class="receipt-divider"></div>
+
+        <table class="receipt-table">
+          <thead>
+            <tr style="border-bottom: 1px dashed #aaa; font-size: 0.75rem;">
+              <th style="text-align: left;">Item</th>
+              <th style="text-align: center;">Qty</th>
+              <th style="text-align: right;">Total</th>
+            </tr>
+          </thead>
+          <tbody id="rec-items-body">
+            <!-- Diisi via JavaScript -->
+          </tbody>
+        </table>
+
+        <div class="receipt-divider"></div>
+
+        <table class="receipt-table" style="font-size: 0.85rem;">
+          <tr>
+            <td>Total Belanja:</td>
+            <td style="text-align: right;"><strong id="rec-total-price">Rp 0</strong></td>
+          </tr>
+          <tr>
+            <td>Tunai (Bayar):</td>
+            <td style="text-align: right;" id="rec-amount-paid">Rp 0</td>
+          </tr>
+          <tr>
+            <td>Kembalian:</td>
+            <td style="text-align: right;"><strong id="rec-change-amount">Rp 0</strong></td>
+          </tr>
+        </table>
+
+        <div class="receipt-divider"></div>
+
+        <div class="receipt-footer">
+          <p>Terima kasih atas kunjungan Anda!</p>
+          <p>Beras Bersih, Pulen & Berkualitas</p>
+          <p>Barang yang sudah dibeli tidak dapat ditukar kecuali perjanjian.</p>
+        </div>
+      </div>
+
+      <div class="modal-actions" style="margin-top: 18px; justify-content: space-between;">
+        <button type="button" class="btn btn-secondary" id="receipt-btn-print">
+          🖨️ Cetak Struk
+        </button>
+        <button type="button" class="btn btn-primary" id="receipt-btn-new">
+          Transaksi Baru ➕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/kasir.js"></script>
+</body>
+</html>

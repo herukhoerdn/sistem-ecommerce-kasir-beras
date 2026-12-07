@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesanan Saya - Toko Beras UMMI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pesanan-saya.css">
+</head>
+<body class="pesanan-page">
+  <!-- Header sesuai wireframe: Logo Toko & Profil Pelanggan -->
+  <header class="header pesanan-header">
+    <div class="pesanan-header-inner">
+      <a href="index.html" class="header-brand" title="Kembali ke Beranda">
+        <span class="brand-icon">🌾</span>
+        <span id="header-store-name">Toko Beras UMMI</span>
+      </a>
+
+      <div class="pesanan-header-right">
+        <nav class="pesanan-nav-links" aria-label="Navigasi Pelanggan">
+          <a href="index.html" class="pesanan-nav-link">Beranda</a>
+          <a href="cart.html" class="cart-link" title="Keranjang Belanja">
+            🛒
+            <span class="cart-badge" style="display: none;">0</span>
+          </a>
+        </nav>
+
+        <div class="customer-profile-box" id="customer-profile-box">
+          <div class="customer-profile-text">
+            <span class="customer-profile-name" id="profile-customer-name">Pelanggan</span>
+            <span class="customer-profile-role">Pelanggan Setia</span>
+          </div>
+          <div class="customer-profile-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <button type="button" class="btn-logout-customer" id="btn-logout-customer" title="Keluar">Keluar</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="main pesanan-main" id="app">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html" class="breadcrumb-btn">
+        <span class="breadcrumb-home-icon">🏠</span>
+        <span>Beranda</span>
+      </a>
+      <span class="breadcrumb-sep" aria-hidden="true">›</span>
+      <span class="breadcrumb-current">Pesanan Saya</span>
+    </nav>
+
+    <!-- Header Judul Pesanan Saya sesuai Wireframe -->
+    <section class="pesanan-intro">
+      <div class="pesanan-eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1z"></path>
+          <path d="M8 7h8"></path>
+          <path d="M8 11h8"></path>
+          <path d="M8 15h5"></path>
+        </svg>
+        <span>RIWAYAT PEMBELIAN</span>
+      </div>
+
+      <div class="pesanan-title-row">
+        <h1 class="pesanan-title">Pesanan Saya</h1>
+        <span class="pesanan-count-badge" id="orders-count-badge">0 Pesanan</span>
+      </div>
+
+      <p class="pesanan-subtitle">
+        Daftar riwayat transaksi belanja Anda di Toko Beras UMMI
+      </p>
+    </section>
+
+    <!-- Container Daftar Kartu Pesanan (Loading / Empty / Error / List) -->
+    <section id="my-orders-container" aria-label="Daftar Pesanan Saya">
+      <!-- Diisi oleh js/pesanan-saya.js -->
+    </section>
+  </main>
+
+  <!-- Modal Dialog Konfirmasi Penerimaan Pesanan -->
+  <div class="modal-overlay" id="confirm-received-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirm-received-title">
+    <div class="modal confirm-received-modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirm-received-title">Konfirmasi Penerimaan</h2>
+        <button type="button" class="modal-close" id="confirm-received-close" aria-label="Tutup dialog">&times;</button>
+      </div>
+      <div class="confirm-received-body">
+        <div class="confirm-received-icon" aria-hidden="true">📦</div>
+        <p class="confirm-received-question">Apakah Anda yakin pesanan sudah diterima?</p>
+        <p class="confirm-received-order-info" id="confirm-received-order-info"></p>
+        <p class="confirm-received-note">
+          Konfirmasi ini akan dikirim kepada admin untuk memproses penyelesaian pesanan Anda.
+        </p>
+      </div>
+      <div class="modal-actions confirm-received-actions">
+        <button type="button" class="btn btn-secondary" id="confirm-received-cancel">Batal</button>
+        <button type="button" class="btn btn-primary" id="confirm-received-ok">Ya, Sudah Diterima</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pesanan-saya.js"></script>
+</body>
+</html>

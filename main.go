@@ -52,6 +52,11 @@ func main() {
 	)
 
 	handler.InitRoute(router, uc, handlerConfig)
-	log.Println("Server berjalan di port :8080")
-	log.Fatal(http.ListenAndServe(":8080", router))
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+
+	log.Println("Server berjalan di port :" + port)
+	log.Fatal(http.ListenAndServe(":"+port, router))
 }

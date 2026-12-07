@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - Toko Beras Ummi Hj. Lilis</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Reset & Base Layout Admin Portal */
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #fbf9f5;
+      font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+      color: #1f2937;
+    }
+    .admin-layout {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Sidebar Kiri Sesuai Wireframe Gambar 1 */
+    .admin-sidebar {
+      width: 250px;
+      min-width: 250px;
+      background: #ffffff;
+      border-right: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      box-sizing: border-box;
+      z-index: 100;
+    }
+    .sidebar-top {
+      padding: 20px 16px;
+    }
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .brand-badge {
+      background: #111827;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 8px 10px;
+      border-radius: 6px;
+      letter-spacing: -0.5px;
+    }
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-titles strong {
+      font-size: 0.88rem;
+      color: #111827;
+      line-height: 1.15;
+      letter-spacing: -0.2px;
+    }
+    .brand-titles span {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #374151;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 0.68rem;
+      color: #9ca3af;
+      margin-top: 4px;
+      letter-spacing: 0.8px;
+      font-weight: 600;
+    }
+    .sidebar-menu-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #9ca3af;
+      letter-spacing: 0.8px;
+      margin: 22px 0 10px 8px;
+      text-transform: uppercase;
+    }
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sidebar-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #4b5563;
+      transition: all 0.15s ease;
+    }
+    .sidebar-nav-item .nav-icon {
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+    }
+    .sidebar-nav-item:hover:not(.active) {
+      background: #f3f4f6;
+      color: #111827;
+    }
+    .sidebar-nav-item.active {
+      background: #2d6a4f;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(45, 106, 79, 0.25);
+    }
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #6b7280;
+      background: #fafafa;
+    }
+    .online-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: #111827;
+    }
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+    }
+    .mode-label {
+      font-family: monospace;
+      font-weight: 600;
+      color: #9ca3af;
+      letter-spacing: 0.5px;
+    }
+
+    /* Main Area */
+    .admin-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: #fbf9f5;
+    }
+
+    /* Top Bar Header */
+    .admin-topbar {
+      background: #23643d;
+      color: #ffffff;
+      padding: 12px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+    .topbar-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .topbar-breadcrumb .sub-text {
+      opacity: 0.85;
+    }
+    .topbar-breadcrumb .sep {
+      opacity: 0.5;
+    }
+    .topbar-breadcrumb .active-title {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .btn-notif {
+      background: #ffffff;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.15s ease;
+    }
+    .btn-notif:hover {
+      transform: scale(1.05);
+    }
+    .notif-count-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      border-radius: 10px;
+      padding: 1px 6px;
+      border: 2px solid #23643d;
+    }
+    .admin-user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 6px;
+    }
+    .avatar-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #0d9488;
+      color: #ffffff;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .admin-user-info {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    .admin-user-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+    .admin-user-email {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.2;
+    }
+    .btn-topbar-logout {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn-topbar-logout:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: #ffffff;
+    }
+    .btn-topbar-kasir {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .btn-topbar-kasir:hover {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: #ffffff;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* Konten Body */
+    .admin-body {
+      padding: 24px 32px;
+      flex: 1;
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+
+    /* Header Baris Daftar Pesanan */
+    .orders-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .orders-title-group h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #111827;
+      margin: 0 0 4px 0;
+      letter-spacing: -0.3px;
+    }
+    .orders-title-group p {
+      font-size: 0.88rem;
+      color: #6b7280;
+      margin: 0;
+    }
+    .orders-stats-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .stat-badge-chip {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      color: #374151;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .stat-badge-chip strong {
+      color: #111827;
+      font-weight: 800;
+    }
+
+    /* Tab Filter Status (Pills) */
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .admin-tab {
+      padding: 7px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      color: #4b5563;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .admin-tab:hover:not(.active) {
+      background: #f3f4f6;
+      border-color: #9ca3af;
+    }
+    .admin-tab.active {
+      background: #2d6a4f;
+      color: #ffffff;
+      border-color: #2d6a4f;
+      box-shadow: 0 2px 6px rgba(45, 106, 79, 0.2);
+    }
+
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 8px 14px;
+      width: 360px;
+      max-width: 100%;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+    .search-input-wrap span {
+      color: #9ca3af;
+      font-size: 0.95rem;
+    }
+    .search-input-wrap input {
+      border: none;
+      outline: none;
+      font-size: 0.88rem;
+      width: 100%;
+      background: transparent;
+      color: #111827;
+    }
+    .filter-actions-wrap {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .control-select {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #374151;
+      cursor: pointer;
+      outline: none;
+    }
+    .btn-filter-date {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #374151;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+    .btn-filter-date:hover {
+      background: #f3f4f6;
+    }
+
+    /* Tabel Pesanan Admin */
+    .admin-table-container {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      overflow-x: auto;
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+    .admin-table th {
+      background: #ffffff;
+      color: #111827;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 14px 18px;
+      border-bottom: 2px solid #e5e7eb;
+      white-space: nowrap;
+    }
+    .admin-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid #f3f4f6;
+      color: #374151;
+      vertical-align: middle;
+    }
+    .admin-table tr:hover td {
+      background: #fafafa;
+    }
+    .order-num-link {
+      color: #111827;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    /* Badge Status Pesanan */
+    .badge-status {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge-status.menunggu {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+    .badge-status.dibayar {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+    .badge-status.dikirim {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .badge-status.selesai {
+      background: #f0fdf4;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+    }
+    .badge-status.dibatalkan {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    /* Tombol Aksi Detail */
+    .btn-action-detail {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      color: #374151;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-action-detail:hover {
+      background: #f3f4f6;
+      border-color: #9ca3af;
+      color: #111827;
+    }
+
+    /* Footer Tabel & Pagination */
+    .admin-table-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 4px 0 4px;
+      font-size: 0.85rem;
+      color: #6b7280;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .pagination-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-page {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: #374151;
+      cursor: pointer;
+    }
+    .btn-page:hover:not(:disabled) {
+      background: #f3f4f6;
+    }
+    .btn-page:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-page.active {
+      background: #2d6a4f;
+      color: #ffffff;
+      border-color: #2d6a4f;
+      font-weight: 700;
+    }
+
+    /* Footer Copyright */
+    .admin-footer-credits {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #9ca3af;
+      padding: 32px 0 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .admin-layout {
+        flex-direction: column;
+      }
+      .admin-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      .admin-topbar {
+        padding: 10px 14px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .topbar-breadcrumb {
+        font-size: 0.85rem;
+        flex-wrap: wrap;
+      }
+      .topbar-actions {
+        gap: 10px;
+        margin-left: auto;
+      }
+      .admin-body {
+        padding: 16px;
+      }
+      .search-input-wrap {
+        width: 100%;
+      }
+      .search-input-wrap input,
+      .control-select {
+        font-size: 1rem;
+      }
+    }
+    @media (max-width: 600px) {
+      .admin-user-info {
+        display: none;
+      }
+      .admin-user-profile {
+        padding-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-brand">
+        <div class="brand-badge">[UB]</div>
+        <div class="brand-titles">
+          <strong>TOKO BERAS</strong>
+          <span>UMMI HJ. LILIS</span>
+          <div class="brand-sub">ADMIN PORTAL V1.0</div>
+        </div>
+      </div>
+
+      <div class="sidebar-menu-title">MENU UTAMA</div>
+      <nav class="sidebar-nav">
+        <a href="admin.html" class="sidebar-nav-item active">
+          <span class="nav-icon">🧾</span>
+          <span>Transaksi Penjualan</span>
+        </a>
+        <a href="admin-products.html" class="sidebar-nav-item">
+          <span class="nav-icon">📦</span>
+          <span>Kelola Data Barang</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="online-indicator">
+        <span class="online-dot"></span>
+        <span>Online</span>
+      </div>
+      <div class="mode-label">DESKTOP</div>
+    </div>
+  </aside>
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-breadcrumb">
+        <span class="sub-text">🌾 Dashboard Admin</span>
+        <span class="sep">/</span>
+        <span class="active-title">TRANSAKSI PENJUALAN</span>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="login.html" class="btn-topbar-kasir" id="btn-login-kasir" title="Login ke Halaman Kasir">
+          <span>🧾</span>
+          <span>Login Kasir</span>
+        </a>
+
+        <button class="btn-notif" id="notif-toggle-btn" type="button" title="Notifikasi Pesanan" aria-label="Notifikasi">
+          <span>🔔</span>
+          <span class="notif-count-badge" id="notif-badge" style="display: none;">0</span>
+        </button>
+
+        <!-- Profil Admin Utama -->
+        <div class="admin-user-profile">
+          <div class="avatar-circle">A</div>
+          <div class="admin-user-info">
+            <span class="admin-user-name">Admin Utama</span>
+            <span class="admin-user-email">Tokoberas</span>
+          </div>
+        </div>
+        <button class="btn-topbar-logout" id="logout-btn" type="button" title="Keluar dari sistem">
+          <span>⎋</span>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </header>
+    <main class="admin-body" id="admin-app">
+      <div class="orders-header-row">
+        <div class="orders-title-group">
+          <h1>Daftar Pesanan</h1>
+          <p>Manajemen pesanan masuk dan monitoring status transaksi kasir</p>
+        </div>
+
+        <div class="orders-stats-group">
+          <div class="stat-badge-chip">
+            Total Data: <strong id="stat-total-count">0</strong> Transaksi
+          </div>
+          <div class="stat-badge-chip">
+            Perlu Tindakan: <strong id="stat-action-count">0</strong> Pesanan
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-tabs" id="admin-tabs">
+        <button class="admin-tab active" data-status="">Semua (<span id="count-semua">0</span>)</button>
+        <button class="admin-tab" data-status="pending">Menunggu Bayar (<span id="count-pending">0</span>)</button>
+        <button class="admin-tab" data-status="paid">Dibayar (<span id="count-paid">0</span>)</button>
+        <button class="admin-tab" data-status="shipped">Dikirim (<span id="count-shipped">0</span>)</button>
+        <button class="admin-tab" data-status="selesai">Selesai (<span id="count-selesai">0</span>)</button>
+        <button class="admin-tab" data-status="dibatalkan">Dibatalkan (<span id="count-dibatalkan">0</span>)</button>
+      </div>
+
+      <div class="admin-controls-row">
+        <div class="search-input-wrap">
+          <span>🔍</span>
+          <input type="text" id="order-search-input" placeholder="Cari nomor nota atau nama pelanggan..." autocomplete="off">
+        </div>
+
+        <div class="filter-actions-wrap">
+          <select class="control-select" id="order-sort-select">
+            <option value="newest">Urutan: Tanggal Terbaru</option>
+            <option value="oldest">Urutan: Tanggal Terlama</option>
+            <option value="highest">Urutan: Total Terbesar</option>
+            <option value="lowest">Urutan: Total Terkecil</option>
+          </select>
+        </div>
+      </div>
+      <div id="orders-container">
+        <!-- Konten dimuat via JS -->
+      </div>
+
+      <!-- Footer Tabel & Pagination -->
+      <div class="admin-table-footer">
+        <div id="page-info-count">Menampilkan 0 pesanan</div>
+        <div class="pagination-nav">
+          <button class="btn-page" id="btn-prev-page" type="button">Sebelumnya</button>
+          <button class="btn-page active" id="btn-page-1" type="button">1</button>
+          <button class="btn-page" id="btn-next-page" type="button">Selanjutnya</button>
+        </div>
+      </div>
+
+      <!-- Copyright Footer -->
+      <div class="admin-footer-credits">
+        &copy; Toko Beras Ummi Hj.LILIS - Low-Fidelity UI Wireframe (Hitam-Putih) | Admin Dashboard
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Sliding Notifications Panel -->
+<aside class="notif-panel" id="notif-panel" aria-label="Panel Notifikasi">
+  <div class="notif-panel-header">
+    <span>Notifikasi Pesanan</span>
+    <button class="modal-close" id="notif-panel-close" type="button" aria-label="Tutup panel">&times;</button>
+  </div>
+  <div id="notif-list-container">
+    <!-- Daftar notifikasi diisi oleh js/admin.js -->
+  </div>
+</aside>
+
+<!-- Modal Dialog: Detail Pesanan -->
+<div class="modal-overlay" id="order-modal-overlay">
+  <div class="modal" id="order-modal" style="max-width: 600px;">
+    <div class="modal-header">
+      <h2 class="modal-title" id="order-modal-title">Detail Pesanan</h2>
+      <button class="modal-close" id="order-modal-close" type="button" aria-label="Tutup modal">&times;</button>
+    </div>
+    <div id="order-modal-body">
+      <!-- Rincian pesanan dimuat via JS -->
+    </div>
+  </div>
+</div>
+
+<!-- Modal Dialog: Autentikasi Admin (JWT) -->
+<div class="modal-overlay" id="auth-modal-overlay">
+  <div class="modal" style="max-width: 420px;">
+    <div class="modal-header">
+      <h2 class="modal-title">Login Admin</h2>
+    </div>
+    <form id="auth-form">
+      <div class="form-group">
+        <label class="form-label" for="admin-email-input">Email Admin</label>
+        <input type="email" id="admin-email-input" class="form-input" placeholder="Masukan Email" autocomplete="email" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="admin-password-input">Password</label>
+        <input type="password" id="admin-password-input" class="form-input" placeholder="Masukkan password" autocomplete="current-password" required>
+        <p class="form-error" id="auth-error-msg"></p>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="auth-submit-btn">Masuk ke Dashboard</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" id="confirm-modal-overlay">
+  <div class="modal" style="max-width: 460px;">
+    <div class="modal-header">
+      <h2 class="modal-title" id="confirm-modal-title">Konfirmasi</h2>
+      <button class="modal-close" id="confirm-modal-close" type="button" aria-label="Tutup dialog">&times;</button>
+    </div>
+    <div id="confirm-modal-body" style="font-size: 0.95rem; line-height: 1.5; margin-bottom: 20px;">
+    </div>
+    <div class="modal-actions" style="justify-content: flex-end;">
+      <button class="btn btn-secondary" id="confirm-btn-cancel" type="button">Batal</button>
+      <button class="btn btn-danger" id="confirm-btn-ok" type="button">Lanjutkan</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="welcome-modal-overlay">
+  <div class="modal" id="welcome-modal" style="max-width: 500px; text-align: center; padding: 36px 32px; border-radius: 16px; border: 1.5px solid #ebd8c8; box-shadow: 0 15px 40px rgba(0,0,0,0.15);">
+    <div style="width: 76px; height: 76px; margin: 0 auto 16px; background: var(--color-cream); border: 2px solid var(--color-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; box-shadow: 0 4px 10px rgba(74, 124, 89, 0.15);">
+      🌾
+    </div>
+    <h2 style="font-size: 1.45rem; font-weight: 800; color: var(--color-primary-dark); margin-bottom: 12px; line-height: 1.35;">
+      Selamat Datang di Halaman Admin Toko Beras Ibu Hj. Lilis
+    </h2>
+    <p style="font-size: 1.02rem; color: #4b5563; line-height: 1.6; margin-bottom: 24px;">
+      Anda berhasil masuk ke sistem manajemen pesanan. Silakan pantau dan kelola pesanan pelanggan dengan mudah.
+    </p>
+    <button type="button" class="btn btn-primary btn-block" id="welcome-modal-close-btn" style="font-size: 1.05rem; font-weight: 700; border-radius: 10px; padding: 14px 20px; box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);">
+      Mulai Kelola Pesanan →
+    </button>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -19,4 +19,4 @@ services:
       - "8080:8080"
     volumes:
       - ./uploads:/app/uploads
-      - ../toko_beras_fe:/app/toko_beras_fe:ro
+      - ./toko_beras_fe:/app/toko_beras_fe:ro

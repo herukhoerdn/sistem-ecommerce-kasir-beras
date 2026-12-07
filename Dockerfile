@@ -1,3 +1,4 @@
+
 # Build stage
 FROM golang:1.26-alpine AS builder
 
@@ -17,8 +18,15 @@ WORKDIR /app
 
 RUN apk add --no-cache ca-certificates
 
+# binary backend
 COPY --from=builder /app/toko-beras .
 
-EXPOSE 8080
+# frontend
+COPY --from=builder /app/toko_beras_fe ./toko_beras_fe
+
+# folder upload
+RUN mkdir -p /app/uploads
+
+EXPOSE 10000
 
 CMD ["./toko-beras"]

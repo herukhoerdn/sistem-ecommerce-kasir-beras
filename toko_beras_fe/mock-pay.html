@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulasi Pembayaran - Toko Beras</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header Sederhana -->
+  <header class="header">
+    <a href="index.html" class="header-brand">
+      <span class="brand-icon">🌾</span>
+      <span>Toko Beras UMMI</span>
+    </a>
+  </header>
+
+  <main class="main" style="max-width: 500px; padding-top: 40px;">
+    <div class="card" style="padding: 24px;">
+      <div style="text-align: center; margin-bottom: 24px;">
+        <div style="font-size: 2.5rem; margin-bottom: 8px;">💳</div>
+        <h1 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 6px;">Simulasi Pembayaran</h1>
+        <p style="font-size: 0.85rem; color: var(--color-text-light);">
+          Midtrans Mock Sandbox (Mode Pengembangan)
+        </p>
+      </div>
+
+      <div id="mock-pay-content">
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Memuat informasi tagihan...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var content = document.getElementById('mock-pay-content');
+      var orderIdParam = getQueryParam('order_id');
+
+      if (!CONFIG.USE_MOCK) {
+        content.innerHTML =
+          '<div class="error-state" style="padding: 20px 0;">' +
+            '<p class="error-message">Halaman simulasi ini hanya aktif saat mode simulasi (CONFIG.USE_MOCK) dinyalakan.</p>' +
+            '<a href="index.html" class="btn btn-secondary">Kembali ke Beranda</a>' +
+          '</div>';
+        return;
+      }
+
+      if (!orderIdParam) {
+        content.innerHTML =
+          '<div class="error-state" style="padding: 20px 0;">' +
+            '<p class="error-message">Parameter order_id tidak ditemukan di URL.</p>' +
+            '<a href="order.html" class="btn btn-secondary">Cek Pesanan</a>' +
+          '</div>';
+        return;
+      }
+
+      var parsedId = isNaN(orderIdParam) ? orderIdParam : parseInt(orderIdParam, 10);
+      var order = MockStore.getOrder(parsedId);
+
+      if (!order) {
+        content.innerHTML =
+          '<div class="error-state" style="padding: 20px 0;">' +
+            '<p class="error-message">Pesanan #' + escapeHtml(String(parsedId)) + ' tidak ditemukan dalam database simulasi.</p>' +
+            '<a href="order.html" class="btn btn-secondary">Ke Halaman Pesanan</a>' +
+          '</div>';
+        return;
+      }
+
+      // Tampilkan rincian pesanan
+      var html =
+        '<div style="background: var(--color-cream); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 20px;">' +
+          '<div class="info-row">' +
+            '<span class="info-label">Nomor Pesanan</span>' +
+            '<span class="info-value">#' + escapeHtml(String(order.id)) + '</span>' +
+          '</div>' +
+          '<div class="info-row">' +
+            '<span class="info-label">Nama Pelanggan</span>' +
+            '<span class="info-value">' + escapeHtml(order.customer_name || '-') + '</span>' +
+          '</div>' +
+          '<div class="info-row">' +
+            '<span class="info-label">Status Saat Ini</span>' +
+            '<span class="info-value"><span class="' + getStatusBadgeClass(order.status) + '">' + getStatusText(order.status) + '</span></span>' +
+          '</div>' +
+          '<div class="info-row" style="font-size: 1.05rem; font-weight: 700; border-top: 1px dashed var(--color-border); margin-top: 8px; padding-top: 8px;">' +
+            '<span>Total Tagihan</span>' +
+            '<span style="color: var(--color-primary);">' + formatRupiah(order.total_price) + '</span>' +
+          '</div>' +
+        '</div>';
+
+      if (order.status !== 'pending') {
+        html +=
+          '<div style="background: var(--color-success-bg); border-left: 4px solid var(--color-success); padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: 20px;">' +
+            '<strong>Pesanan Telah Dibayar</strong>' +
+            '<p style="font-size: 0.85rem; margin-top: 4px;">Status pesanan saat ini adalah: ' + getStatusText(order.status) + '</p>' +
+          '</div>' +
+          '<a href="order.html?id=' + encodeURIComponent(order.id) + '" class="btn btn-primary btn-block">' +
+            'Lihat Status Pesanan' +
+          '</a>';
+      } else {
+        html +=
+          '<p style="font-size: 0.88rem; color: var(--color-text-light); text-align: center; margin-bottom: 20px;">' +
+            'Klik tombol di bawah ini untuk mensimulasikan respons pembayaran sukses dari Midtrans Webhook.' +
+          '</p>' +
+          '<button id="btn-simulate-pay" class="btn btn-primary btn-block btn-lg" style="margin-bottom: 12px; font-weight: 700;">' +
+            'Simulasikan Pembayaran' +
+          '</button>' +
+          '<a href="order.html?id=' + encodeURIComponent(order.id) + '" class="btn btn-secondary btn-block">' +
+            'Kembali Tanpa Membayar' +
+          '</a>';
+      }
+
+      content.innerHTML = html;
+
+      var btnPay = document.getElementById('btn-simulate-pay');
+      if (btnPay) {
+        btnPay.addEventListener('click', function() {
+          btnPay.disabled = true;
+          btnPay.textContent = 'Memproses Simulasi...';
+
+          // Ubah status pesanan menjadi 'paid'
+          MockStore.payOrder(order.id);
+
+          // Redirect ke halaman detail pesanan
+          setTimeout(function() {
+            window.location.href = 'order.html?id=' + encodeURIComponent(order.id);
+          }, 300);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
