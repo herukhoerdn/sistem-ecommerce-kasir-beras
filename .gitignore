@@ -29,3 +29,5 @@ backup/
 # Uploaded files
 uploads/*
 !uploads/.gitkeep
+
+backup_toko_beras.sql
