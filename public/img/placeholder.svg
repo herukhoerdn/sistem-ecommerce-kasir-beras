@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f0e8d8" rx="8"/>
+  <g transform="translate(200,170)">
+    <text text-anchor="middle" font-size="72" fill="#c8a951" font-family="sans-serif">🌾</text>
+  </g>
+  <text x="200" y="260" text-anchor="middle" fill="#999" font-family="sans-serif" font-size="16">Gambar produk</text>
+</svg>

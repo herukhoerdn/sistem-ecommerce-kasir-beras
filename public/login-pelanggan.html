@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Pelanggan - Toko Beras Ummi Hj. Lilis</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="auth-page-wrapper">
+    <main class="auth-card" role="main">
+      <div class="auth-brand">
+        <div class="auth-brand-icon-wrapper" aria-hidden="true">🌾</div>
+        <h1 class="auth-title">Toko Beras Ummi Hj. Lilis</h1>
+        <p class="auth-subtitle">Belanja beras berkualitas, langsung ke pintu rumah</p>
+        <div class="auth-role-pill">
+          <span>👤</span>
+          <span>Masuk sebagai Pelanggan</span>
+        </div>
+      </div>
+
+      <!-- Alert error/sukses -->
+      <div class="auth-alert auth-alert--error" id="auth-alert" role="alert" aria-live="assertive">
+        <span class="auth-alert-icon"></span>
+        <span id="auth-alert-msg">Email atau password salah.</span>
+      </div>
+
+      <!-- Form Login -->
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email</label>
+          <input
+            type="email"
+            id="login-email"
+            class="form-input"
+            placeholder="Masukan Email Anda"
+            autocomplete="email"
+            required
+            autofocus
+          >
+          <span class="form-error" id="email-error">Masukkan alamat email yang valid.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <div class="password-input-group">
+            <input
+              type="password"
+              id="login-password"
+              class="form-input"
+              placeholder="Masukkan password"
+              autocomplete="current-password"
+              required
+            >
+            <button
+              type="button"
+              class="password-toggle-btn"
+              id="password-toggle-btn"
+              title="Tampilkan password"
+              aria-label="Tampilkan password"
+            >
+              <span id="password-toggle-icon">👁️</span>
+            </button>
+          </div>
+          <span class="form-error" id="password-error">Password wajib diisi.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-auth-submit" id="login-submit-btn">
+          <span class="auth-spinner" aria-hidden="true"></span>
+          <span id="login-submit-text">Masuk</span>
+        </button>
+      </form>
+
+      <div class="auth-divider">atau</div>
+
+      <div class="auth-footer-links">
+        <span>Belum punya akun? <a href="register-pelanggan.html">Daftar sekarang</a></span>
+      </div>
+    </main>
+
+    <footer class="auth-page-footer">
+      <p>Selamat Datang Di Halaman Login Toko Beras Kami Semoga Menyenangkan!</p>
+    </footer>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

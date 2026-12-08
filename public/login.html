@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Staf - Toko Beras Ummi Hj. Lilis</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <div class="login-page-wrapper">
+    <main class="login-card" role="main">
+      <div class="login-brand">
+        <div class="login-brand-icon-wrapper" aria-hidden="true">
+          🌾
+        </div>
+        <h1 class="login-title">Toko Beras Ummi Hj. Lilis</h1>
+        <p class="login-subtitle">Sistem E-Commerce & Kasir POS</p>
+        <div class="login-role-pill">
+          <span>🔒</span>
+          <span>Portal Masuk Admin & Kasir</span>
+        </div>
+      </div>
+
+      <!-- Pesan Peringatan / Error Global -->
+      <div class="login-alert" id="login-alert" role="alert" aria-live="assertive">
+        <span class="login-alert-icon">⚠️</span>
+        <span id="login-alert-msg">Email atau password salah. Silakan periksa kembali.</span>
+      </div>
+
+      <!-- Form Login -->
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Akun</label>
+          <input 
+            type="email" 
+            id="login-email" 
+            class="form-input" 
+            placeholder="Masukan email anda." 
+            autocomplete="email" 
+            required
+            autofocus
+          >
+          <span class="form-error" id="email-error">Masukkan alamat email yang valid.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <div class="password-input-group">
+            <input 
+              type="password" 
+              id="login-password" 
+              class="form-input" 
+              placeholder="Masukkan password akun" 
+              autocomplete="current-password" 
+              required
+            >
+            <button 
+              type="button" 
+              class="password-toggle-btn" 
+              id="password-toggle-btn" 
+              title="Tampilkan password" 
+              aria-label="Tampilkan password"
+            >
+              <span id="password-toggle-icon">👁️</span>
+            </button>
+          </div>
+          <span class="form-error" id="password-error">Password wajib diisi.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-login" id="login-submit-btn">
+          <span class="login-spinner" aria-hidden="true"></span>
+          <span class="btn-text" id="login-submit-text">Masuk ke Sistem</span>
+        </button>
+      </form>
+
+      <div class="login-footer-links">
+          <span>Halo Everyone admin & Kasir </span>
+        </a>
+      </div>
+    </main>
+
+    <footer class="login-page-footer">
+      <p>Login Pegawai Toko Beras Ummi Hj. Lilis</p>
+    </footer>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

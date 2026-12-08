@@ -1,0 +1,514 @@
+.pesanan-page {
+  background-color: var(--color-cream);
+  color: var(--color-text);
+}
+
+/* Header */
+.pesanan-header {
+  padding: 0 16px;
+}
+
+.pesanan-header-inner {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pesanan-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pesanan-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pesanan-nav-link {
+  color: var(--color-white);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.pesanan-nav-link:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+.customer-profile-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 14px;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.customer-profile-text {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  line-height: 1.2;
+}
+
+.customer-profile-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-white);
+  max-width: 160px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.customer-profile-role {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.customer-profile-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.customer-profile-avatar svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Main Container */
+.pesanan-main {
+  max-width: 880px;
+  padding: 24px 16px 48px;
+}
+
+/* Section Intro sesuai Wireframe */
+.pesanan-intro {
+  margin-bottom: 24px;
+}
+
+.pesanan-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-primary-dark);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.pesanan-eyebrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+.pesanan-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.pesanan-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #1f2937;
+  line-height: 1.2;
+}
+
+.pesanan-count-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.pesanan-subtitle {
+  font-size: 0.94rem;
+  color: var(--color-text-light);
+  line-height: 1.5;
+}
+
+/* Daftar Kartu Pesanan */
+.my-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.my-order-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 18px 22px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.my-order-card:hover {
+  box-shadow: 0 6px 18px rgba(74, 124, 89, 0.1);
+  border-color: #cbd5c0;
+}
+
+.my-order-card-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.my-order-card-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Ikon Status pada Kiri Kartu */
+.order-status-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #f9fafb;
+  color: #4b5563;
+}
+
+.order-status-icon-box svg {
+  width: 22px;
+  height: 22px;
+}
+
+.order-status-icon-box.status-pending {
+  background: var(--color-warning-bg);
+  border-color: #ffe082;
+  color: #e65100;
+}
+
+.order-status-icon-box.status-paid {
+  background: var(--color-info-bg);
+  border-color: #bbdefb;
+  color: var(--color-info);
+}
+
+.order-status-icon-box.status-shipped {
+  background: #e8eaf6;
+  border-color: #c5cae9;
+  color: #3949ab;
+}
+
+.order-status-icon-box.status-selesai {
+  background: var(--color-success-bg);
+  border-color: #c8e6c9;
+  color: var(--color-success);
+}
+
+.order-status-icon-box.status-dibatalkan {
+  background: var(--color-error-bg);
+  border-color: #ffcdd2;
+  color: var(--color-error);
+}
+
+/* Info Tengah Kartu */
+.my-order-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.my-order-products {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 4px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.my-order-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: var(--color-text-light);
+  margin-bottom: 8px;
+}
+
+.my-order-id {
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.my-order-dot {
+  color: #cbd5e1;
+}
+
+/* Status Pill */
+.my-order-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  line-height: 1.2;
+}
+
+.my-order-status-pill svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.my-order-status-pill.status-pending {
+  background: var(--color-warning-bg);
+  color: #e65100;
+}
+
+.my-order-status-pill.status-paid {
+  background: var(--color-info-bg);
+  color: var(--color-info);
+}
+
+.my-order-status-pill.status-shipped {
+  background: #e8eaf6;
+  color: #3949ab;
+}
+
+.my-order-status-pill.status-selesai {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.my-order-status-pill.status-dibatalkan {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+/* Bagian Kanan Total Pesanan */
+.my-order-card-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.my-order-total-label {
+  font-size: 0.76rem;
+  color: var(--color-text-light);
+  margin-bottom: 2px;
+}
+
+.my-order-total-value {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #111827;
+  white-space: nowrap;
+}
+
+/* Footer Aksi Kartu */
+.my-order-card-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--color-cream-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.my-order-date-hint {
+  font-size: 0.8rem;
+  color: var(--color-text-lighter);
+}
+
+.my-order-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.btn-order-detail-link {
+  font-size: 0.84rem;
+  padding: 7px 14px;
+}
+
+.btn-confirm-received {
+  font-size: 0.86rem;
+  padding: 8px 16px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(74, 124, 89, 0.25);
+}
+
+/* Empty & Error State Card */
+.pesanan-state-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 48px 20px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.pesanan-state-card .empty-state-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.pesanan-state-card .empty-state-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 6px;
+}
+
+.pesanan-state-card .empty-state-desc {
+  font-size: 0.92rem;
+  color: var(--color-text-light);
+  margin-bottom: 20px;
+}
+
+/* Confirmation Modal */
+.confirm-received-modal {
+  max-width: 440px;
+  padding: 26px;
+}
+
+.confirm-received-body {
+  text-align: center;
+  padding: 6px 0 18px;
+}
+
+.confirm-received-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--color-cream);
+  border: 1.5px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+}
+
+.confirm-received-question {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.confirm-received-order-info {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  margin-bottom: 10px;
+}
+
+.confirm-received-note {
+  font-size: 0.84rem;
+  color: var(--color-text-light);
+  line-height: 1.5;
+}
+
+.confirm-received-actions {
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+/* Responsive Mobile */
+@media (max-width: 640px) {
+  .pesanan-nav-link {
+    display: none;
+  }
+
+  .customer-profile-box {
+    padding-left: 8px;
+    gap: 8px;
+  }
+
+  .customer-profile-text {
+    display: none;
+  }
+
+  .pesanan-title {
+    font-size: 1.45rem;
+  }
+
+  .my-order-card {
+    padding: 16px;
+  }
+
+  .my-order-card-main {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .my-order-card-right {
+    text-align: left;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid #f3f4f6;
+  }
+
+  .my-order-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .my-order-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .my-order-actions .btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .confirm-received-actions {
+    flex-direction: column-reverse;
+  }
+
+  .confirm-received-actions .btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Data Barang - Toko Beras Ummi Hj. Lilis</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Reset & Base Layout Admin Portal */
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #fbf9f5;
+      font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+      color: #1f2937;
+    }
+    .admin-layout {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Sidebar Kiri Konsisten dengan Admin Dashboard */
+    .admin-sidebar {
+      width: 250px;
+      min-width: 250px;
+      background: #ffffff;
+      border-right: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      box-sizing: border-box;
+      z-index: 100;
+    }
+    .sidebar-top {
+      padding: 20px 16px;
+    }
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .brand-badge {
+      background: #111827;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 8px 10px;
+      border-radius: 6px;
+      letter-spacing: -0.5px;
+    }
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-titles strong {
+      font-size: 0.88rem;
+      color: #111827;
+      line-height: 1.15;
+      letter-spacing: -0.2px;
+    }
+    .brand-titles span {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #374151;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 0.68rem;
+      color: #9ca3af;
+      margin-top: 4px;
+      letter-spacing: 0.8px;
+      font-weight: 600;
+    }
+    .sidebar-menu-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #9ca3af;
+      letter-spacing: 0.8px;
+      margin: 22px 0 10px 8px;
+      text-transform: uppercase;
+    }
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sidebar-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #4b5563;
+      transition: all 0.15s ease;
+    }
+    .sidebar-nav-item .nav-icon {
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+    }
+    .sidebar-nav-item:hover:not(.active) {
+      background: #f3f4f6;
+      color: #111827;
+    }
+    .sidebar-nav-item.active {
+      background: #1b7a63;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(27, 122, 99, 0.25);
+    }
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #6b7280;
+      background: #fafafa;
+    }
+    .online-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: #111827;
+    }
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+    }
+    .mode-label {
+      font-family: monospace;
+      font-weight: 600;
+      color: #9ca3af;
+      letter-spacing: 0.5px;
+    }
+
+    /* Main Content Area */
+    .admin-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: #fbf9f5;
+    }
+
+    /* Top Bar Header Sesuai Wireframe Gambar 2 */
+    .admin-topbar {
+      background: #1b7a63;
+      color: #ffffff;
+      padding: 12px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .topbar-hamburger {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 1.35rem;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+    }
+    .topbar-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .topbar-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+    .topbar-brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      line-height: 1.15;
+    }
+    .topbar-brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.8px;
+      opacity: 0.85;
+      font-weight: 600;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .topbar-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .topbar-user-text {
+      text-align: right;
+    }
+    .topbar-user-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .topbar-user-status {
+      font-size: 0.72rem;
+      opacity: 0.85;
+      line-height: 1.2;
+    }
+    .topbar-user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #1b7a63;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+    }
+    .btn-topbar-logout {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn-topbar-logout:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: #ffffff;
+    }
+
+    .admin-body {
+      padding: 24px 32px;
+      flex: 1;
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+
+    .products-page-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #111827;
+      margin: 0 0 16px 0;
+      letter-spacing: -0.3px;
+    }
+
+    .products-action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-add-product {
+      background: #1b7a63;
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(27, 122, 99, 0.25);
+      transition: all 0.15s ease;
+    }
+    .btn-add-product:hover {
+      background: #166351;
+      transform: translateY(-1px);
+    }
+
+    .product-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 8px 14px;
+      width: 320px;
+      max-width: 100%;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+    .product-search-wrap span {
+      color: #9ca3af;
+      font-size: 0.95rem;
+    }
+    .product-search-wrap input {
+      border: none;
+      outline: none;
+      font-size: 0.88rem;
+      width: 100%;
+      background: transparent;
+      color: #111827;
+    }
+
+    .product-table-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      overflow-x: auto;
+    }
+    .product-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+    .product-table th {
+      background: #e6f4f1;
+      color: #0d5c48;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 14px 16px;
+      border-bottom: 2px solid #bfe4db;
+      white-space: nowrap;
+    }
+    .product-table th .sort-icon {
+      font-size: 0.75rem;
+      color: #529e8c;
+      margin-left: 4px;
+    }
+    .product-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #f3f4f6;
+      color: #374151;
+      vertical-align: middle;
+    }
+    .product-table tr:hover td {
+      background: #fafafa;
+    }
+
+    /* Kolom Spesifik */
+    .col-num {
+      text-align: center;
+      color: #6b7280;
+      font-weight: 600;
+      width: 45px;
+    }
+    .col-name {
+      font-weight: 800;
+      color: #111827;
+      min-width: 180px;
+    }
+    .category-pill {
+      display: inline-block;
+      background: #e6f7f3;
+      border: 1px solid #a7e4d6;
+      color: #0d755e;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 16px;
+      white-space: nowrap;
+    }
+    .col-price {
+      font-weight: 800;
+      color: #111827;
+      white-space: nowrap;
+    }
+    .col-stock-num {
+      font-weight: 800;
+      color: #10b981;
+    }
+    .col-stock-label {
+      color: #9ca3af;
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+    .col-unit {
+      color: #4b5563;
+      font-weight: 600;
+    }
+    .col-desc {
+      color: #4b5563;
+      max-width: 280px;
+      line-height: 1.4;
+      font-size: 0.84rem;
+    }
+    .product-thumb-box {
+      width: 40px;
+      height: 40px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8fafc;
+      color: #0d9488;
+      font-size: 1.2rem;
+      overflow: hidden;
+    }
+    .product-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Tombol Aksi Edit & Hapus */
+    .action-btn-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-action-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.15s ease;
+      background: #ffffff;
+    }
+    .btn-edit-product {
+      border: 1px solid #10b981;
+      color: #059669;
+    }
+    .btn-edit-product:hover {
+      background: #ecfdf5;
+      transform: scale(1.05);
+    }
+    .btn-delete-product {
+      border: 1px solid #f87171;
+      color: #dc2626;
+    }
+    .btn-delete-product:hover {
+      background: #fef2f2;
+      transform: scale(1.05);
+    }
+
+    .admin-table-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 4px 0 4px;
+      font-size: 0.85rem;
+      color: #6b7280;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .pagination-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-page {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: #374151;
+      cursor: pointer;
+    }
+    .btn-page:hover:not(:disabled) {
+      background: #f3f4f6;
+    }
+    .btn-page:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-page.active {
+      background: #1b7a63;
+      color: #ffffff;
+      border-color: #1b7a63;
+      font-weight: 700;
+    }
+
+    /* Modal Form Styling */
+    .form-row-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .form-row-3col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Section Daftar Nama Ojek Pengiriman */
+    .ojek-section {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid #e5e7eb;
+    }
+    .ojek-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .ojek-section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin: 0 0 4px 0;
+      letter-spacing: -0.2px;
+    }
+    .ojek-section-subtitle {
+      font-size: 0.88rem;
+      color: #6b7280;
+      margin: 0;
+    }
+    .ojek-count-badge {
+      background: #e6f4f1;
+      color: #0d5c48;
+      border: 1px solid #bfe4db;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .ojek-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .ojek-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 0.92rem;
+    }
+    .ojek-list-item:last-child {
+      border-bottom: none;
+    }
+    .ojek-list-item:hover {
+      background: #fafafa;
+    }
+    .ojek-list-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .ojek-list-num {
+      font-weight: 700;
+      color: #6b7280;
+      min-width: 22px;
+    }
+    .ojek-list-name {
+      font-weight: 700;
+      color: #111827;
+    }
+    .ojek-list-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .ojek-list-phone {
+      color: #374151;
+      font-weight: 600;
+    }
+    .ojek-list-vehicle {
+      background: #e6f7f3;
+      border: 1px solid #a7e4d6;
+      color: #0d755e;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 14px;
+      white-space: nowrap;
+    }
+    @media (max-width: 600px) {
+      .ojek-list-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .ojek-list-right {
+        padding-left: 34px;
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .admin-layout {
+        flex-direction: column;
+      }
+      .admin-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      .admin-body {
+        padding: 16px;
+      }
+      .form-row-2col, .form-row-3col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="admin-layout">
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-brand">
+        <div class="brand-badge">[UB]</div>
+        <div class="brand-titles">
+          <strong>TOKO BERAS</strong>
+          <span>UMMI HJ. LILIS</span>
+          <div class="brand-sub">ADMIN PORTAL V1.0</div>
+        </div>
+      </div>
+
+      <div class="sidebar-menu-title">MENU UTAMA</div>
+      <nav class="sidebar-nav">
+        <a href="admin.html" class="sidebar-nav-item">
+          <span class="nav-icon">🧾</span>
+          <span>Transaksi Penjualan</span>
+        </a>
+        <a href="admin-products.html" class="sidebar-nav-item active">
+          <span class="nav-icon">📦</span>
+          <span>Kelola Data Barang</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="online-indicator">
+        <span class="online-dot"></span>
+        <span>Online</span>
+      </div>
+      <div class="mode-label">DESKTOP</div>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button class="topbar-hamburger" id="sidebar-toggle-btn" type="button" aria-label="Toggle Menu">☰</button>
+        <div class="topbar-brand-group">
+          <div class="topbar-logo-icon">🌾</div>
+          <div>
+            <div class="topbar-brand-title">Toko Beras UMMI</div>
+            <div class="topbar-brand-sub">DATA KELOLA PRODUK</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="topbar-user">
+          <div class="topbar-user-text">
+            <div class="topbar-user-name">Admin Toko</div>
+            <div class="topbar-user-status">Online</div>
+          </div>
+          <div class="topbar-user-avatar">👤</div>
+        </div>
+
+        <button class="btn-topbar-logout" id="logout-btn" type="button" title="Keluar">
+          <span>⎋</span>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </header>
+    <main class="admin-body">
+      <h1 class="products-page-title">Data Barang</h1>
+
+      <div class="products-action-bar">
+        <button type="button" class="btn-add-product" id="btn-open-add-modal">
+          <span>+</span>
+          <span>Tambah Produk</span>
+        </button>
+      </div>
+
+      <div id="product-table-container">
+      </div>
+
+      <div class="admin-table-footer">
+        <div id="product-page-info">Menampilkan 0 data produk</div>
+        <div class="pagination-nav">
+          <button class="btn-page" id="btn-prev-page" type="button">Sebelumnya</button>
+          <button class="btn-page active" id="btn-page-1" type="button">1</button>
+          <button class="btn-page" id="btn-next-page" type="button">Selanjutnya</button>
+        </div>
+      </div>
+
+      <!-- Bagian Daftar Nama Ojek Pengiriman (Hardcode Frontend) -->
+      <section class="ojek-section" id="ojek-delivery-section" aria-label="Daftar Nama Ojek Pengiriman">
+        <div class="ojek-section-header">
+          <div>
+            <h2 class="ojek-section-title">Daftar Nama Ojek Pengiriman</h2>
+            <p class="ojek-section-subtitle">Kontak pengemudi ojek yang dapat dihubungi admin untuk mengatur pengiriman pesanan ke pelanggan.</p>
+          </div>
+          <span class="ojek-count-badge" id="ojek-count-badge">5 Pengemudi</span>
+        </div>
+        <ul class="ojek-list" id="ojek-list-container">
+          <!-- Daftar list pengemudi dirender oleh js/admin-products.js -->
+        </ul>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="modal-overlay" id="product-form-modal-overlay">
+  <div class="modal" style="max-width: 620px;">
+    <div class="modal-header">
+      <h2 class="modal-title" id="product-form-modal-title">Tambah Produk</h2>
+      <button class="modal-close" id="product-form-modal-close" type="button" aria-label="Tutup modal">&times;</button>
+    </div>
+
+    <form id="product-form">
+      <input type="hidden" id="prod-id" value="">
+
+      <div class="form-group">
+        <label class="form-label" for="prod-name">Nama Produk <span style="color: #dc2626;">*</span></label>
+        <input type="text" id="prod-name" class="form-input" placeholder="Jenis beras " required>
+      </div>
+
+      <div class="form-row-2col">
+        <div class="form-group">
+          <label class="form-label" for="prod-category">Kategori <span style="color: #dc2626;">*</span></label>
+          <select id="prod-category" class="form-input" required>
+            <option value="">-- Pilih Kategori --</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="prod-unit">Satuan <span style="color: #dc2626;">*</span></label>
+          <input type="text" id="prod-unit" class="form-input" placeholder="Satuan: Kg, Karung" value="Kg" required>
+        </div>
+      </div>
+
+      <div class="form-row-2col">
+        <div class="form-group">
+          <label class="form-label" for="prod-price">Harga (Rp) <span style="color: #dc2626;">*</span></label>
+          <input type="number" id="prod-price" class="form-input" placeholder="Harga awal" min="1" step="1" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="prod-stock">Stok Tersedia <span style="color: #dc2626;">*</span></label>
+          <input type="number" id="prod-stock" class="form-input" placeholder=" 100" min="0" step="0.5" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="prod-description">Deskripsi Produk</label>
+        <textarea id="prod-description" class="form-textarea" rows="2" placeholder="Deskripsi singkat beras..."></textarea>
+      </div>
+
+    <div class="form-group">
+      <label for="prod-image-file">Gambar Produk</label>
+      <input type="file" id="prod-image-file"accept="image/jpeg,image/png,image/webp">
+      <img id="prod-image-preview" src="img/placeholder.svg" alt="Preview Produk" style="width: 120px; margin-top: 10px;">
+    </div>
+
+      <div class="form-group">
+        <label class="form-label" for="prod-process">Proses Produksi</label>
+        <textarea id="prod-process" class="form-textarea" rows="2" placeholder="Contoh: Panen padi -> Dijemur -> Digiling mesin -> Siap kemas"></textarea>
+      </div>
+
+      <div class="modal-actions" style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
+        <button type="button" class="btn btn-secondary" id="btn-cancel-product-form">Batal</button>
+        <button type="submit" class="btn btn-primary" id="btn-save-product-form" style="background: #1b7a63; border-color: #1b7a63;">Simpan Produk</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="modal-overlay" id="delete-confirm-modal-overlay">
+  <div class="modal" style="max-width: 440px;">
+    <div class="modal-header">
+      <h2 class="modal-title" style="color: #dc2626;">Konfirmasi Hapus Produk</h2>
+      <button class="modal-close" id="delete-modal-close" type="button" aria-label="Tutup modal">&times;</button>
+    </div>
+    <div id="delete-modal-body" style="font-size: 0.95rem; line-height: 1.5; margin-bottom: 24px; color: #374151;">
+    </div>
+    <div class="modal-actions" style="display: flex; justify-content: flex-end; gap: 10px;">
+      <button type="button" class="btn btn-secondary" id="btn-cancel-delete">Batal</button>
+      <button type="button" class="btn btn-danger" id="btn-confirm-delete">Hapus Produk</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="auth-modal-overlay">
+  <div class="modal" style="max-width: 420px;">
+    <div class="modal-header">
+      <h2 class="modal-title">Login Admin</h2>
+    </div>
+    <form id="auth-form">
+      <div class="form-group">
+        <label class="form-label" for="admin-email-input">Email Admin</label>
+        <input type="email" id="admin-email-input" class="form-input" placeholder="Masukan Email" autocomplete="email" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="admin-password-input">Password</label>
+        <input type="password" id="admin-password-input" class="form-input" placeholder="Masukkan password" autocomplete="current-password" required>
+        <p class="form-error" id="auth-error-msg"></p>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block" id="auth-submit-btn">Masuk ke Sistem</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/api.js"></script>
+<script src="js/admin-products.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+
+/* DETAIL PAGE */
+
+.detail-page {
+    max-width: 950px;
+    min-height: 75vh;
+    margin: 0 auto;
+    padding: 30px 20px 50px;
+}
+
+/* BREADCRUMB */
+
+.detail-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    margin-bottom: 18px;
+    color: #777;
+}
+
+.detail-breadcrumb a {
+    color: #287647;
+    text-decoration: none;
+}
+
+.detail-breadcrumb i {
+    font-size: 10px;
+}
+
+/* DETAIL CONTAINER */
+
+.detail-container {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* FOTO */
+
+.detail-image-wrapper {
+    background: #f0e9da;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    min-height: 450px;
+}
+
+.detail-image {
+    width: 100%;
+    height: 400px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* KONTEN */
+
+.detail-content {
+    padding: 30px;
+}
+
+.detail-label {
+    display: inline-block;
+    background: #e8f3e9;
+    color: #287647;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.detail-content h1 {
+    font-size: 24px;
+    color: #26352a;
+    margin: 0 0 15px;
+}
+
+.detail-description {
+    font-size: 13px;
+    color: #626b63;
+    line-height: 1.9;
+    margin: 18px 0;
+}
+
+.detail-info-title {
+    font-size: 15px;
+    color: #245d38;
+    margin: 25px 0 18px;
+}
+
+/* TAHAPAN PRODUKSI */
+
+.detail-process {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.detail-process li {
+    position: relative;
+    padding: 0 0 20px 25px;
+    font-size: 13px;
+    color: #555;
+}
+
+.detail-process li::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    background: #438653;
+    border: 2px solid #dcefe0;
+    border-radius: 50%;
+}
+
+.detail-process li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 15px;
+    height: calc(100% - 15px);
+    width: 2px;
+    background: #438653;
+}
+
+.detail-process li strong {
+    color: #26352a;
+}
+
+.detail-process li p {
+    margin: 5px 0 0;
+    line-height: 1.7;
+    color: #777;
+}
+
+/* BUTTON KEMBALI */
+
+.detail-back {
+    margin-top: 25px;
+}
+
+.detail-back a {
+    display: inline-block;
+    text-decoration: none;
+    color: #347b4c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.detail-back a:hover {
+    color: #214b30;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .detail-page {
+        padding: 20px 15px 35px;
+    }
+
+    .detail-container {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-image-wrapper {
+        min-height: 280px;
+        padding: 20px;
+    }
+
+    .detail-image {
+        height: 250px;
+    }
+
+    .detail-content {
+        padding: 25px 20px;
+    }
+
+    .detail-content h1 {
+        font-size: 21px;
+    }
+}

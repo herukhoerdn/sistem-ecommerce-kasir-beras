@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proses Dari Padi Menjadi Beras - Toko Beras Ummi Hj. Lilis</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Styling Khusus Halaman Detail Proses Produksi */
+    .process-page-header {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .process-page-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--color-primary-dark);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .process-page-subtitle {
+      color: var(--color-text-light);
+      font-size: 0.98rem;
+      line-height: 1.6;
+      max-width: 780px;
+      margin-bottom: 18px;
+    }
+    .process-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--color-primary);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--color-cream);
+      border: 1px solid var(--color-border);
+      transition: all 0.2s;
+    }
+    .process-back-btn:hover {
+      background: var(--color-cream-dark);
+      color: var(--color-primary-dark);
+      text-decoration: none;
+    }
+
+    /* Grid Langkah Proses */
+    .process-timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    @media (max-width: 640px) {
+      .process-timeline-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Card Setiap Tahapan */
+    .process-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .process-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-primary-light);
+    }
+
+    /* Badge Nomor Langkah */
+    .process-card-topbar {
+      padding: 12px 16px;
+      background: var(--color-cream);
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .process-step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--color-primary);
+      background: var(--color-white);
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--color-border);
+    }
+    .process-step-indicator {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    /* Wadah Foto / Gambar */
+    .process-card-img-wrapper {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: var(--color-cream-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .process-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .process-card:hover .process-card-img {
+      transform: scale(1.03);
+    }
+
+    /* Wadah Teks Penjelasan */
+    .process-card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .process-card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    .process-card-desc {
+      font-size: 0.92rem;
+      color: var(--color-text);
+      line-height: 1.6;
+      margin: 0;
+      flex: 1;
+    }
+
+    .process-card-note {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--color-border);
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .process-footer-box {
+      text-align: center;
+      background: var(--color-cream);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 28px 20px;
+      margin-bottom: 40px;
+    }
+    .process-footer-box h3 {
+      font-size: 1.25rem;
+      color: var(--color-primary-dark);
+      margin-bottom: 8px;
+    }
+    .process-footer-box p {
+      font-size: 0.95rem;
+      color: var(--color-text);
+      max-width: 600px;
+      margin: 0 auto 16px;
+    }
+  </style>
+</head>
+<body>
+  <main class="main" id="app">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html" class="breadcrumb-btn" title="Kembali ke Beranda">
+        <span class="breadcrumb-home-icon">🏠</span>
+        <span>Beranda</span>
+      </a>
+      <span class="breadcrumb-sep" aria-hidden="true">›</span>
+      <span class="breadcrumb-current" aria-current="page">Detail Proses Produksi (Padi ke Beras)</span>
+    </nav>
+    <section class="process-page-header">
+      <h1 class="process-page-title">
+        <span>🌾</span> Proses Pengolahan: Dari Padi Menjadi Beras
+      </h1>
+      <p class="process-page-subtitle">
+        Berikut adalah alur tahapan lengkap bagaimana bulir padi pilihan dipanen dari sawah, 
+        dijemur, digiling, hingga menjadi beras bermutu tinggi yang siap dikonsumsi keluarga Anda.
+      </p>
+      <div>
+        <a href="javascript:history.back()" class="process-back-btn">
+          ← Kembali ke Halaman Sebelumnya
+        </a>
+      </div>
+    </section>
+    <div class="process-timeline-grid">
+
+      <article class="process-card">
+        <div class="process-card-topbar">
+          <span class="process-step-badge">Tahap 01</span>
+          <span class="process-step-indicator">Pemanenan</span>
+        </div>
+
+        <div class="process-card-img-wrapper">
+          <img src="img/panen-padi.jpg" alt="Proses Pemanenan Padi" class="process-card-img" />
+        </div>
+
+        <div class="process-card-body">
+          <h2 class="process-card-title">1. Pemanenan Padi di Sawah</h2>
+          <p class="process-card-desc">
+            Padi dipanen ketika malai telah menguning sekitar 90-95% dan bulir padi telah terisi penuh. 
+            Pemanenan dilakukan saat cuaca cerah untuk meminimalkan kadar air berlebih dan menjaga kualitas gabah.
+          </p>
+
+          <div class="process-card-note">
+            <span>💡</span> <em>Hasil: Gabah Panen Basah (GKP).</em>
+          </div>
+        </div>
+      </article>
+      <article class="process-card">
+        <div class="process-card-topbar">
+          <span class="process-step-badge">Tahap 02</span>
+          <span class="process-step-indicator">Pengeringan</span>
+        </div>
+
+        <div class="process-card-img-wrapper">
+          <img src="img/penjemuran.jpeg" alt="Pengeringan dan Penjemuran Gabah" class="process-card-img" />
+        </div>
+
+        <div class="process-card-body">
+          <h2 class="process-card-title">2. Penjemuran & Pengeringan Gabah</h2>
+          
+          <p class="process-card-desc">
+            Gabah yang baru dipanen dijemur di bawah sinar matahari alami (atau menggunakan mesin pengering) 
+            hingga kadar air turun menjadi sekitar 13-14% agar beras awet disimpan dan tidak mudah patah saat digiling.
+          </p>
+
+          <div class="process-card-note">
+            <span>☀️</span> <em>Hasil: Gabah Kering Giling (GKG).</em>
+          </div>
+        </div>
+      </article>
+      <article class="process-card">
+        <div class="process-card-topbar">
+          <span class="process-step-badge">Tahap 03</span>
+          <span class="process-step-indicator">Pembersihan</span>
+        </div>
+
+        <div class="process-card-img-wrapper">
+          <img src="img/tampah-padi.jpg" alt="Pembersihan Gabah dari Kotoran" class="process-card-img" />
+        </div>
+
+        <div class="process-card-body">
+          <h2 class="process-card-title">3. Pembersihan Gabah dari Kotoran</h2>
+          
+          <p class="process-card-desc">
+            Sebelum masuk ke mesin pemecah kulit, gabah disaring terlebih dahulu untuk memisahkan kotoran, 
+            jerami, debu, batu kecil, dan gabah hampa agar tidak merusak mesin dan menjaga kemurnian beras.
+          </p>
+
+          <div class="process-card-note">
+            <span>🧹</span> <em>Hasil: Gabah bersih bebas kotoran luar.</em>
+          </div>
+        </div>
+      </article>
+      <article class="process-card">
+        <div class="process-card-topbar">
+          <span class="process-step-badge">Tahap 04</span>
+          <span class="process-step-indicator">Pecah Kulit</span>
+        </div>
+
+        <div class="process-card-img-wrapper">
+          <img src="img/giling.jpg" alt="Penggilingan dan Pemecahan Kulit Gabah" class="process-card-img" />
+        </div>
+
+        <div class="process-card-body">
+          <h2 class="process-card-title">4. Pengupasan Kulit Gabah (Hulling)</h2>
+          
+          <p class="process-card-desc">
+            Gabah dimasukkan ke mesin pemecah kulit (husker). Kulit gabah terluar (sekam) akan terlepas dan 
+            dipisahkan dari butiran, menghasilkan beras pecah kulit yang masih berwarna kecokelatan.
+          </p>
+
+          <div class="process-card-note">
+            <span>⚙️</span> <em>Hasil: Beras Pecah Kulit (Brown Rice) & Sekam.</em>
+          </div>
+        </div>
+      </article>
+      <article class="process-card">
+        <div class="process-card-topbar">
+          <span class="process-step-badge">Tahap 05</span>
+          <span class="process-step-indicator">Penyosohan</span>
+        </div>
+
+        <div class="process-card-img-wrapper">
+          <img src="img/brown and white rice.jpg" alt="Penyosohan dan Pemutihan Beras" class="process-card-img" />
+        </div>
+
+        <div class="process-card-body">
+          <h2 class="process-card-title">5. Penyosohan & Pemutihan (Polishing)</h2>
+          
+          <p class="process-card-desc">
+            Beras pecah kulit yang masih berwarna kecokelatan disosoh dengan mesin polisher 
+            untuk mengikis lapisan bekatul/aleuron. Proses ini menghasilkan bulir beras yang 
+            putih, bersih, dan berkilau alami tanpa pemutih kimia.
+          </p>
+
+          <div class="process-card-note">
+            <span>✨</span> <em>Hasil: Beras putih bersih siap sortasi & dedak/bekatul.</em>
+          </div>
+        </div>
+      </article>
+      <article class="process-card">
+        <div class="process-card-topbar">
+          <span class="process-step-badge">Tahap 06</span>
+          <span class="process-step-indicator">Pengemasan</span>
+        </div>
+
+        <div class="process-card-img-wrapper">
+          <img src="img/packing.png" alt="Pemilahan Mutu dan Pengemasan Beras" class="process-card-img" />
+        </div>
+
+        <div class="process-card-body">
+          <h2 class="process-card-title">6. Sortasi & Pengemasan Siap Kirim</h2>
+          
+          <p class="process-card-desc">
+            Beras disaring untuk memisahkan beras utuh kepala dan butir patah (menir). 
+            Setelah dipastikan bersih, beras ditimbang dan dikemas higienis sesuai ukuran pesanan pelanggan Toko Beras Ummi Hj. Lilis.
+          </p>
+
+          <div class="process-card-note">
+            <span>📦</span> <em>Hasil: Beras kemasan higienis siap antar.</em>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="process-footer-box">
+      <h3>Siap Menikmati Beras Kualitas Terbaik?</h3>
+      <p>
+        Semua beras di Toko Beras Ummi Hj. Lilis diproses secara higienis, bersih, 
+        serta bebas bahan kimia berbahaya dan pemutih sintetis.
+      </p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="index.html" class="btn btn-primary">
+          🌾 Belanja Produk Sekarang
+        </a>
+        <a href="javascript:history.back()" class="btn btn-secondary">
+          ← Kembali ke Produk
+        </a>
+      </div>
+    </div>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof requireCustomerAuth === 'function' && !requireCustomerAuth()) {
+        return;
+      }
+
+      var app = document.getElementById('app');
+      document.body.insertBefore(createHeader(), app);
+      updateCartBadge();
+
+      var images = document.querySelectorAll('.process-card-img');
+      images.forEach(function(img) {
+        if (typeof setImageFallback === 'function') {
+          setImageFallback(img);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

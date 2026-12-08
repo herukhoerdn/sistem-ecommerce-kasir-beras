@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Katalog Beras - Toko Beras UMMI</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <section class="hero">
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                <i class="fas fa-seedling"></i>
+                Toko Beras UMMI
+            </span>
+
+            <h1>Beras Berkualitas untuk Keluarga Indonesia</h1>
+
+            <p>
+                Temukan berbagai pilihan beras berkualitas dengan harga
+                bersahabat. Belanja lebih mudah, praktis, dan nyaman
+                melalui katalog online kami.
+            </p>
+
+            <a href="#products-section" class="hero-button">
+                Lihat Katalog
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- KEUNGGULAN TOKO -->
+    <section class="features">
+
+        <div class="feature-card">
+            <i class="fas fa-award"></i>
+            <h3>Beras Berkualitas</h3>
+            <p>Pilihan beras untuk memenuhi kebutuhan sehari-hari.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-tags"></i>
+            <h3>Harga Bersahabat</h3>
+            <p>Berbagai pilihan produk dengan harga kompetitif.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-shopping-basket"></i>
+            <h3>Belanja Praktis</h3>
+            <p>Pesan produk dengan mudah melalui website.</p>
+        </div>
+
+    </section>
+
+    <!-- KATALOG PRODUK -->
+    <main class="main" id="app">
+
+        <div class="section-heading">
+            <span>Katalog Produk</span>
+            <h2>Pilihan Beras Kami</h2>
+            <p>Temukan beras sesuai kebutuhan Anda.</p>
+        </div>
+
+        <!-- PENCARIAN DAN FILTER -->
+        <section class="search-section"
+            aria-label="Pencarian dan Filter Produk">
+
+            <form id="search-form" role="search">
+
+                <div class="search-bar">
+
+                    <input
+                        type="search"
+                        id="search-input"
+                        class="search-input"
+                        placeholder="Cari jenis beras..."
+                        aria-label="Cari jenis beras"
+                        autocomplete="off"
+                    >
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                        id="search-btn"
+                    >
+                        <i class="fas fa-search"></i>
+                        Cari
+                    </button>
+
+                </div>
+
+                <div class="search-filters">
+
+                    <select
+                        id="category-filter"
+                        class="filter-select"
+                        aria-label="Pilih Kategori"
+                    >
+                        <option value="">Semua Kategori</option>
+                    </select>
+
+                </div>
+
+            </form>
+
+            <div
+                id="search-results-info"
+                class="search-results-text"
+                style="display: none;"
+            ></div>
+
+        </section>
+
+        <!-- DAFTAR PRODUK -->
+        <section id="products-section" aria-label="Daftar Produk">
+
+            <div id="product-list-container">
+                <!-- Produk dimuat melalui JavaScript -->
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- INFORMASI TOKO -->
+    <section class="about-section" id="tentang">
+
+        <div class="about-container">
+
+            <img
+                src="https://gokomodo.com/_next/image?url=https%3A%2F%2Fgkmdblog.s3.ap-southeast-1.amazonaws.com%2Fwp-content%2Fuploads%2F2023%2F11%2F15073211%2FBlog-Manfaat-Beras-Merah.jpeg&w=1080&q=75"
+                alt="Ilustrasi hasil pertanian"
+                class="about-image"
+            >
+
+            <div class="about-content">
+
+                <span class="about-label">TENTANG KAMI</span>
+
+                <h2>Melayani Kebutuhan Beras Anda</h2>
+
+                <p>
+                    Toko Beras Ummi merupakan toko yang menyediakan
+                    berbagai pilihan beras untuk memenuhi kebutuhan
+                    masyarakat. Kami berkomitmen memberikan produk
+                    berkualitas dengan pelayanan yang mudah dan praktis.
+                </p>
+
+                <p>
+                    Melalui website ini, pelanggan dapat melihat katalog,
+                    mencari produk, dan melakukan pemesanan secara online.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- KONTAK DAN ALAMAT -->
+    <section class="contact-section" id="kontak">
+
+        <div class="section-heading">
+
+            <span>HUBUNGI KAMI</span>
+
+            <h2>Informasi Toko</h2>
+
+            <p>
+                Silakan hubungi kami untuk informasi dan pemesanan.
+            </p>
+
+        </div>
+
+        <div class="contact-container">
+
+            <!-- ALAMAT -->
+            <div class="contact-card">
+
+                <i class="fas fa-map-marker-alt"></i>
+
+                <h3>Alamat Toko</h3>
+
+                <p>
+                    Desa Linggamukti, Kecamatan Darangdan,
+                    Kabupaten Purwakarta, Jawa Barat.
+                </p>
+
+            </div>
+
+            <!-- WHATSAPP -->
+            <div class="contact-card">
+
+                <i class="fas fa-phone-alt"></i>
+
+                <h3>Kontak WhatsApp</h3>
+
+                <p>
+                    <a href="https://wa.me/6285720058047">
+                        Hubungi kami melalui WhatsApp
+                    </a>
+                </p>
+
+            </div>
+
+            <!-- JAM OPERASIONAL -->
+            <div class="contact-card">
+
+                <i class="fas fa-clock"></i>
+
+                <h3>Jam Operasional</h3>
+
+                <p>
+                    Senin - Minggu<br>
+                    Silakan hubungi kami untuk informasi
+                    jam pelayanan.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <h3>
+            <i class="fas fa-seedling"></i>
+            Toko Beras UMMI
+        </h3>
+
+        <p>
+            Menyediakan pilihan beras berkualitas
+            untuk kebutuhan keluarga Anda.
+        </p>
+
+        <div class="footer-social">
+
+            <a
+                href="https://wa.me/6285720058047"
+                aria-label="WhatsApp"
+            >
+                <i class="fab fa-whatsapp"></i>
+            </a>
+
+            <a href="#tentang" aria-label="Tentang Kami">
+                <i class="fas fa-store"></i>
+            </a>
+
+            <a href="#kontak" aria-label="Kontak">
+                <i class="fas fa-envelope"></i>
+            </a>
+
+        </div>
+
+        <div class="copyright">
+
+            <p>
+                &copy; 2026 Toko Beras UMMI.
+                All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/index.js"></script>
+
+</body>
+</html>
