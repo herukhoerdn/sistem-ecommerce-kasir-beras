@@ -18,8 +18,12 @@ func main() {
 	if err := godotenv.Load(); err != nil {
 		log.Println("File .env tidak ditemukan")
 	}
-	db := config.InitDB()
+	db, err := config.InitDB()
+	if err != nil {
+		log.Fatalf("Gagal menginisialisasi database: %v", err)
+	}
 	defer db.Close()
+
 	repo := repository.NewRepository(db)
 
 	serverKey := os.Getenv("MIDTRANS_SERVER_KEY")

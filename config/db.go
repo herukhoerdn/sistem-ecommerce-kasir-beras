@@ -1,7 +1,9 @@
 package config
 
 import (
+	"context"
 	"database/sql"
+	"fmt"
 	"log"
 	"net"
 	"net/url"
@@ -9,7 +11,7 @@ import (
 	"time"
 )
 
-func InitDB() *sql.DB {
+func InitDB() (*sql.DB, error) {
 	host := os.Getenv("DB_HOST")
 	port := os.Getenv("DB_PORT")
 	user := os.Getenv("DB_USER")
@@ -34,7 +36,7 @@ func InitDB() *sql.DB {
 	}
 
 	if password == "" {
-		log.Fatal("DB_PASSWORD belum diatur")
+		return nil, fmt.Errorf("DB_PASSWORD belum diatur")
 	}
 
 	dsn := url.URL{
@@ -50,18 +52,30 @@ func InitDB() *sql.DB {
 
 	db, err := sql.Open("postgres", dsn.String())
 	if err != nil {
-		log.Fatalf("error init db: %v", err)
+		return nil, fmt.Errorf("error init db: %w", err)
 	}
 
-	if err = db.Ping(); err != nil {
-		log.Fatalf("tidak bisa konek ke database: %v", err)
+	// Connection Pool
+	db.SetMaxIdleConns(1)
+	db.SetMaxOpenConns(3)
+	db.SetConnMaxIdleTime(1 * time.Minute)
+	db.SetConnMaxLifetime(5 * time.Minute)
+
+	// Test koneksi database
+	ctx, cancel := context.WithTimeout(
+		context.Background(),
+		5*time.Second,
+	)
+	defer cancel()
+
+	if err := db.PingContext(ctx); err != nil {
+		db.Close()
+		return nil, fmt.Errorf(
+			"tidak bisa konek ke database: %w", err,
+		)
 	}
+
 	log.Println("Berhasil terhubung ke database:", host)
-	
-	db.SetMaxIdleConns(10)
-	db.SetMaxOpenConns(100)
-	db.SetConnMaxIdleTime(5 * time.Minute)
-	db.SetConnMaxLifetime(60 * time.Minute)
 
-	return db
+	return db, nil
 }

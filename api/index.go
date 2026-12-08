@@ -7,8 +7,8 @@ import (
 
 	"github.com/gorilla/mux"
 	"github.com/toko-beras/config"
-	apphandler "github.com/toko-beras/handler"
 	"github.com/toko-beras/gateway"
+	apphandler "github.com/toko-beras/handler"
 	"github.com/toko-beras/repository"
 	"github.com/toko-beras/usecase"
 )
@@ -21,7 +21,11 @@ var (
 
 func Handler(w http.ResponseWriter, r *http.Request) {
 	initOnce.Do(func() {
-		db := config.InitDB()
+		db, err := config.InitDB()
+		if err != nil {
+			initError = err
+			return
+		}
 
 		repo := repository.NewRepository(db)
 
@@ -50,7 +54,7 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	})
 
 	if initError != nil {
-		http.Error(w, "Konfigurasi server belum lengkap", http.StatusInternalServerError)
+		http.Error(w, "Inisialisasi server gagal", http.StatusInternalServerError)
 		return
 	}
 
