@@ -554,11 +554,11 @@ document.addEventListener('DOMContentLoaded', function() {
       html +=
         '<div class="modal-actions" style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px;">' +
           '<button class="btn btn-primary" id="btn-ship-order">Kirim Pesanan</button>' +
-          '<button class="btn btn-danger" id="btn-cancel-order">Batalkan Pesanan</button>' +
-        '</div>' +
-        '<p style="font-size: 0.78rem; color: #6b7280; margin-top: 8px; text-align: right;">' +
-          'Catatan: Pengembalian dana dilakukan manual lewat dashboard pembayaran.' +
-        '</p>';
+          // '<button class="btn btn-danger" id="btn-cancel-order">Batalkan Pesanan</button>' +
+        '</div>';
+        // '<p style="font-size: 0.78rem; color: #6b7280; margin-top: 8px; text-align: right;">' +
+        //   'Catatan: Pengembalian dana dilakukan manual lewat dashboard pembayaran.' +
+        // '</p>';
     } else if (order.status === 'shipped') {
       html +=
         '<div class="modal-actions" style="display: flex; justify-content: flex-end; margin-top: 16px;">' +
@@ -581,21 +581,21 @@ document.addEventListener('DOMContentLoaded', function() {
       });
     }
 
-    var btnCancel = document.getElementById('btn-cancel-order');
-    if (btnCancel) {
-      btnCancel.addEventListener('click', function() {
-        showConfirmDialog(
-          'Batalkan Pesanan',
-          'Apakah Anda yakin ingin membatalkan pesanan #' + order.id + ' dan mengembalikan stok barang?',
-          'Ya, Batalkan Pesanan',
-          true
-        ).then(function(confirmed) {
-          if (confirmed) {
-            performStatusUpdate(order.id, 'dibatalkan');
-          }
-        });
-      });
-    }
+    // var btnCancel = document.getElementById('btn-cancel-order');
+    // if (btnCancel) {
+    //   btnCancel.addEventListener('click', function() {
+    //     showConfirmDialog(
+    //       'Batalkan Pesanan',
+    //       'Apakah Anda yakin ingin membatalkan pesanan #' + order.id + ' dan mengembalikan stok barang?',
+    //       'Ya, Batalkan Pesanan',
+    //       true
+    //     ).then(function(confirmed) {
+    //       if (confirmed) {
+    //         performStatusUpdate(order.id, 'dibatalkan');
+    //       }
+    //     });
+    //   });
+    // }
 
     var btnComplete = document.getElementById('btn-complete-order');
     if (btnComplete) {

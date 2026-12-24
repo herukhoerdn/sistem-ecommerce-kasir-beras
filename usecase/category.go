@@ -1,4 +1,3 @@
-
 package usecase
 
 import (
@@ -20,7 +19,7 @@ func validateCategoryName(name string) (string, error) {
 	return name, nil
 }
 
-func (u *usecase) InsertCategory(ctx context.Context,category entity.Category) (int64, error) {
+func (u *usecase) InsertCategory(ctx context.Context, category entity.Category) (int64, error) {
 
 	name, err := validateCategoryName(category.Name)
 	if err != nil {
@@ -35,14 +34,12 @@ func (u *usecase) InsertCategory(ctx context.Context,category entity.Category) (
 }
 
 // GetCategories mengambil seluruh kategori.
-func (u *usecase) GetCategories(
-	ctx context.Context,
-) ([]entity.Category, error) {
+func (u *usecase) GetCategories(ctx context.Context) ([]entity.Category, error) {
 
 	return u.repo.GetCategories(ctx)
 }
 
-func (u *usecase) UpdateCategory(ctx context.Context,category entity.Category) error {
+func (u *usecase) UpdateCategory(ctx context.Context, category entity.Category) error {
 
 	if category.Id <= 0 {
 		return ErrInvalidCategoryID
@@ -67,7 +64,7 @@ func (u *usecase) UpdateCategory(ctx context.Context,category entity.Category) e
 	return err
 }
 
-func (u *usecase) DeleteCategory(ctx context.Context,id int64) error {
+func (u *usecase) DeleteCategory(ctx context.Context, id int64) error {
 
 	if id <= 0 {
 		return ErrInvalidCategoryID
